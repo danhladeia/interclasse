@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Jogos Escolares 2025</title>
+    <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+
+    <header>
+        <img src="logo.png" alt="Logo do Evento" width="400"/>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Página inicial</a></li>
+                <li><a href="cronograma.html">Cronograma</a></li>
+                <li><a href="placar.html">Placar</a></li>
+                <li><a href="turmas.html">Turmas</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="login-screen" class="login-container">
+            <h2>🔒 Login de Administrador</h2>
+            <div id="error-alert" class="alert error-alert"></div>
+            <div class="login-form">
+                <p style="font-size: 0.8em; color: #999; margin-bottom: 15px;">Senha: **jogos33jam**</p>
+                <input type="password" id="admin-password" placeholder="Digite a senha" onkeypress="window.handleLoginKeyPress(event)">
+                <button onclick="window.login()">Entrar</button>
+            </div>
+        </div>
+
+        <div id="admin-panel" class="admin-content" style="display: none;">
+            <h1 style="text-align: center; color: #4299e1;">Painel de Administração</h1>
+            <div id="success-alert" class="alert success-alert"></div>
+            
+            <div class="tabs">
+                <button class="tab-button active" onclick="window.showTab('add-result-tab', this)" data-tab="add-result-tab">➕ Novo Resultado</button>
+                <button class="tab-button" onclick="window.showTab('manage-results-tab', this)" data-tab="manage-results-tab">🏆 Gerenciar Partidas</button>
+                <button class="tab-button" onclick="window.showTab('manage-news-tab', this)" data-tab="manage-news-tab">📰 Gerenciar Notícias</button>
+            </div>
+
+            <div id="add-result-tab" class="tab-content" style="display: block;">
+                <div class="form-section">
+                    <h2>Cadastrar Nova Partida</h2>
+                    <p style="color: #4a5568; margin-bottom: 10px; font-size: 0.9em; text-align: center;">Para **editar** um resultado, vá em "Gerenciar Partidas", clique em editar e salve a correção.</p>
+                    <div class="form-grid">
+                        <div>
+                            <label for="categoria-select">Categoria:</label>
+                            <select id="categoria-select" onchange="window.updateTeamOptions()"></select>
+                        </div>
+                        <div>
+                            <label for="tipo-partida">Modalidade:</label>
+                            <input type="text" id="tipo-partida" value="" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="time-input">
+                            <label for="timeA-select">Time A:</label>
+                            <select id="timeA-select"></select>
+                            <input type="number" id="pontosA" placeholder="Pontos (Gols/Cestas)" min="0" value="0" oninput="window.validateScoreInput(this)">
+                        </div>
+                        <div class="time-input">
+                            <label for="timeB-select">Time B:</label>
+                            <select id="timeB-select"></select>
+                            <input type="number" id="pontosB" placeholder="Pontos (Gols/Cestas)" min="0" value="0" oninput="window.validateScoreInput(this)">
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons full-width" style="text-align: center;">
+                        <button id="register-match-btn" onclick="window.addResult()">Registrar Partida</button>
+                        <button id="save-edit-btn" style="display:none; background-color: #3182ce;" onclick="window.saveEditedMatch()">Salvar Edição</button>
+                        <button onclick="window.clearForm()" style="background-color: #718096;">Limpar Formulário</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="manage-results-tab" class="tab-content" style="display: none;">
+                <div class="management-list">
+                    <h3>Histórico de Partidas Cadastradas</h3>
+                    <div id="match-history-list">
+                        <p style="text-align: center; color: #718096;">Carregando histórico...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="manage-news-tab" class="tab-content" style="display: none;">
+                
+                <div class="form-section">
+                    <h2>Publicar Nova Notícia / Aviso</h2>
+                    <div class="full-width">
+                        <label for="news-type">Tipo de Publicação:</label>
+                        <select id="news-type">
+                            <option value="noticia">Notícia (Destaque/Resumo)</option>
+                            <option value="aviso">Aviso (Importante/Urgente)</option>
+                        </select>
+                    </div>
+                    <div class="full-width">
+                        <label for="news-content">Conteúdo:</label>
+                        <textarea id="news-content" rows="4" placeholder="Digite o conteúdo da notícia ou aviso."></textarea>
+                    </div>
+                    <div class="action-buttons full-width" style="text-align: center;">
+                        <button onclick="window.publishNews()">Publicar</button>
+                    </div>
+                </div>
+
+                <div class="management-list">
+                    <h3>Notícias e Avisos Publicados</h3>
+                    <div id="news-management-list">
+                        <p style="text-align: center; color: #718096;">Carregando publicações...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section" style="margin-top: 30px;">
+                <h2>Ações do Sistema</h2>
+                <div class="action-buttons" style="display: flex; justify-content: center; gap: 15px;">
+                    <button onclick="window.exportData()" style="background-color: #007acc;">Exportar Dados (Backup)</button>
+                    <button onclick="window.resetAllData()" style="background-color: #e53e3e;">Zerar Todos os Dados</button>
+                    <button onclick="window.logout()" style="background-color: #4a5568;">Sair</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Jogos Escolares - Painel Admin</p>
+    </footer>
+    
+    <script type="module" src="script_principal.js"></script>
+</body>
+</html>

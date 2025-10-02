@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galeria - Jogos Escolares 2025</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo do Evento" width="400"/>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">Página inicial</a></li>
+        <li><a href="cronograma.html">Cronograma</a></li>
+        <li><a href="placar.html">Placar</a></li>
+        <li><a href="turmas.html">Turmas</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="noticias.html">Notícias</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <main>
+    <h1>Galeria de Fotos</h1>
+
+    <!-- Carrossel de Fotos -->
+    <section class="carousel-section">
+      <h2>📸 Destaques do Dia</h2>
+      
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1 -->
+          <div class="carousel-slide" style="position: relative;">
+            <img src="fotos/img (1).jpeg" alt="Destaque 1"/>
+            <div class="caption"></div>
+          </div>
+          
+          <!-- Slide 2 -->
+          <div class="carousel-slide" style="position: relative;">
+            <img src="fotos/img (2).jpeg" alt="Destaque 2" />
+            <div class="caption"></div>
+          </div>
+          
+          <!-- Slide 3 -->
+          <div class="carousel-slide" style="position: relative;">
+            <img src="fotos/img (4).jpeg" alt="Destaque 3" />
+            <div class="caption"></div>
+          </div>
+          
+          <!-- Slide 4 -->
+          <div class="carousel-slide" style="position: relative;">
+            <img src="fotos/img (3).jpeg" alt="Destaque 4" />
+            <div class="caption"></div>
+          </div>
+        </div>
+
+        <button class="carousel-nav-btn prev-btn" id="prevBtn">&#10094;</button>
+        <button class="carousel-nav-btn next-btn" id="nextBtn">&#10095;</button>
+      </div>
+      
+    </section>
+
+    <!-- Mosaico de Fotos (Grid) -->
+    <section>
+        <h2>🖼️ Visão Geral</h2>
+        <div class="gallery-grid">
+            <div class="grid-item"><img src="fotos/img (1).jpeg" alt="Mosaico 1"/></div>
+            <div class="grid-item"><img src="fotos/img (2).jpeg" alt="Mosaico 2"/></div>
+            <div class="grid-item"><img src="fotos/img (3).jpeg" alt="Mosaico 3"/></div>
+            <div class="grid-item"><img src="fotos/img (4).jpeg" alt="Mosaico 4"/></div>
+        </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Jogos Escolares - Desenvolvido por: Vitória Dias, Maria Eduarda e Victor</p>
+  </footer>
+
+  <script type="module" src="script_principal.js"></script>
+</body>
+</html>

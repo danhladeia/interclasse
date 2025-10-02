@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placar e Classificação</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+ 
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo do Evento" width="400"/>
+    <nav>
+      <ul class="menu">
+          <li><a href="index.html">Página inicial</a></li>
+        <li><a href="cronograma.html">Cronograma</a></li>
+        <li><a href="placar.html">Placar</a></li>
+        <li><a href="turmas.html">Turmas</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="noticias.html">Notícias</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+    <!-- Botão para o Admin Login/Sair -->
+    <button id="login-toggle-btn" style="z-index: 10;"></button>
+  </header>
+  
+<main>
+    <!-- Placar View (Visível por padrão) -->
+    <div id="placar-view" style="display: block;">
+        <div class="stats-summary-wrapper">
+            <div class="info-title">
+            <h1>Placar e Classificação</h1>
+            <p>Acompanhe em tempo real quem está na frente! Os dados são atualizados a cada 15 segundos.</p>
+            </div>
+
+            <div style="padding: 0;">
+            <h2 class="categoria-title" style="border-bottom: none; margin-bottom: 20px;">Estatísticas Gerais</h2>
+            <div class="stats-summary">
+                <div class="stat-card">
+                <div class="stat-number" id="totalJogos">0</div>
+                <div class="stat-label">Total de Jogos Realizados</div>
+                </div>
+            </div>
+            
+            <div id="pontuacao-resumo">
+                <div class="stat-card">
+                <div class="stat-number" id="totalGols">0 ⚽</div>
+                <div class="stat-label">Total de Gols (Futsal)</div>
+                </div>
+                <div class="stat-card">
+                <div class="stat-number" id="totalCestas">0 🏀</div>
+                <div class="stat-label">Total de Cestas (Basquete)</div>
+                </div>
+                <div class="stat-card">
+                <div class="stat-number" id="totalPontosVolei">0 🏐</div>
+                <div class="stat-label">Total de Pontos (Vôlei)</div>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">⚽ Futsal Fundamental I Masculino (6º e 7º Anos)</h2>
+            <div class="table-container">
+            <table id="futsal-f1-masc">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GF</th><th>GS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">⚽ Futsal Fundamental II Masculino (8º e 9º Anos)</h2>
+            <div class="table-container">
+            <table id="futsal-f2-masc">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GF</th><th>GS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">⚽ Futsal Fundamental Feminino</h2>
+            <div class="table-container">
+            <table id="futsal-fem">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GF</th><th>GS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">⚽ Futsal Ensino Médio Masculino</h2>
+            <div class="table-container">
+            <table id="futsal-medio-masc">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GF</th><th>GS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">⚽ Futsal Ensino Médio Feminino</h2>
+            <div class="table-container">
+            <table id="futsal-medio-fem">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GF</th><th>GS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">🏀 Basquete Fundamental</h2>
+            <div class="table-container">
+            <table id="basquete-funda">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>PF</th><th>PS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">🏀 Basquete Ensino Médio</h2>
+            <div class="table-container">
+            <table id="basquete-medio">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>PF</th><th>PS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">🏐 Vôlei Masculino</h2>
+            <div class="table-container">
+            <table id="volei-masc">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>PF</th><th>PS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="categoria-section">
+            <h2 class="categoria-title">🏐 Vôlei Feminino</h2>
+            <div class="table-container">
+            <table id="volei-fem">
+                <thead>
+                <tr>
+                    <th>Pos</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>D</th><th>PF</th><th>PS</th><th>SG</th><th>Pts</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Formulário de Login (Oculto por padrão) -->
+    <div id="login-form-wrapper" class="login-container" style="display: none;">
+        <h2>🔒 Login de Administrador</h2>
+        <div id="login-error-message" class="alert error-alert"></div>
+        <div class="login-form">
+            <p style="font-size: 0.8em; color: #999; margin-bottom: 15px;">Senha: **jogos33jam**</p>
+            <input type="password" id="login-password" placeholder="Digite a senha" onkeypress="window.handleLoginKeyPress(event)">
+            <button onclick="window.login()">Entrar</button>
+        </div>
+    </div>
+
+    <!-- Painel Admin (Oculto por padrão) - Conteúdo copiado do admin.html -->
+    <div id="admin-panel" class="admin-content" style="display: none;">
+        <h1 style="text-align: center; color: #4299e1;">Painel de Administração</h1>
+        <div id="success-alert" class="alert success-alert"></div>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="window.showTab('add-result-tab', this)" data-tab="add-result-tab">➕ Novo Resultado</button>
+            <button class="tab-button" onclick="window.showTab('manage-results-tab', this)" data-tab="manage-results-tab">🏆 Gerenciar Partidas</button>
+            <button class="tab-button" onclick="window.showTab('manage-news-tab', this)" data-tab="manage-news-tab">📰 Gerenciar Notícias</button>
+        </div>
+
+        <div id="add-result-tab" class="tab-content" style="display: block;">
+            <div class="form-section">
+                <h2>Cadastrar Nova Partida</h2>
+                <p style="color: #4a5568; margin-bottom: 10px; font-size: 0.9em; text-align: center;">Para **editar** um resultado, vá em "Gerenciar Partidas", clique em editar e salve a correção.</p>
+                <div class="form-grid">
+                    <div>
+                        <label for="match-categoria">Categoria:</label>
+                        <select id="match-categoria" onchange="window.updateTeamOptions()"></select>
+                    </div>
+                    <div>
+                        <label for="tipo-partida">Modalidade:</label>
+                        <input type="text" id="tipo-partida" value="" disabled>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="time-input">
+                        <label for="match-timeA">Time A:</label>
+                        <select id="match-timeA"></select>
+                        <input type="number" id="match-pontosA" placeholder="Pontos (Gols/Cestas)" min="0" value="0" oninput="window.validateScoreInput(this)">
+                    </div>
+                    <div class="time-input">
+                        <label for="match-timeB">Time B:</label>
+                        <select id="match-timeB"></select>
+                        <input type="number" id="match-pontosB" placeholder="Pontos (Gols/Cestas)" min="0" value="0" oninput="window.validateScoreInput(this)">
+                    </div>
+                </div>
+                
+                <div class="action-buttons full-width" style="text-align: center;">
+                    <button id="register-match-btn" onclick="window.insertMatch()">Registrar Partida</button>
+                    <button id="save-edit-btn" style="display:none; background-color: #3182ce;" onclick="window.saveEditedMatch()">Salvar Edição</button>
+                    <button onclick="window.clearForm()" style="background-color: #718096;">Limpar Formulário</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="manage-results-tab" class="tab-content" style="display: none;">
+            <div class="management-list">
+                <h3>Histórico de Partidas Cadastradas</h3>
+                <div id="match-management-list">
+                    <p style="text-align: center; color: #718096;">Carregando histórico...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="manage-news-tab" class="tab-content" style="display: none;">
+            
+            <div class="form-section">
+                <h2>Publicar Nova Notícia / Aviso</h2>
+                <div class="full-width">
+                    <label for="news-type">Tipo de Publicação:</label>
+                    <select id="news-type">
+                        <option value="noticia">Notícia (Destaque/Resumo)</option>
+                        <option value="aviso">Aviso (Importante/Urgente)</option>
+                    </select>
+                </div>
+                <div class="full-width">
+                    <label for="news-content">Conteúdo:</label>
+                    <textarea id="news-content" rows="4" placeholder="Digite o conteúdo da notícia ou aviso."></textarea>
+                </div>
+                <div class="action-buttons full-width" style="text-align: center;">
+                    <button onclick="window.publishNews()">Publicar</button>
+                </div>
+            </div>
+
+            <div class="management-list">
+                <h3>Notícias e Avisos Publicados</h3>
+                <div id="news-management-list">
+                    <p style="text-align: center; color: #718096;">Carregando publicações...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section" style="margin-top: 30px;">
+            <h2>Ações do Sistema</h2>
+            <div class="action-buttons" style="display: flex; justify-content: center; gap: 15px;">
+                <button onclick="window.exportData()" style="background-color: #007acc;">Exportar Dados (Backup)</button>
+                <button onclick="window.resetAllData()" style="background-color: #e53e3e;">Zerar Todos os Dados</button>
+                <button onclick="window.logout()" style="background-color: #4a5568;">Sair</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+  <footer>
+    <p>&copy; 2025 Jogos Escolares - Desenvolvido por: Vitória Dias, Maria Eduarda e Victor</p>
+    <!-- O timestamp é adicionado dinamicamente pelo JS -->
+  </footer>
+  
+  <script type="module" src="script_principal.js"></script>
+</body>
+</html>

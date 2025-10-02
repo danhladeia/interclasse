@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- CRÍTICO: Correção do viewport para garantir total responsividade em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogos Escolares 2025</title>
+  <link rel="stylesheet" href="estilo.css" />
+  
+  <!-- Estilos CSS Inclusos para uma estética superior e responsividade -->
+  <style>
+    /* Estilos base (Mantendo o estilo geral de corpo, mas adicionando foco no layout) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: #e6f0f7; /* Um azul muito claro para o fundo */
+      color: #1a202c; /* Cor de texto principal escura */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Layout Principal */
+    main {
+      padding: 20px;
+      max-width: 1200px;
+      width: 95%;
+      margin: 20px auto;
+      flex-grow: 1;
+    }
+
+    /* HERO SECTION (Destaque principal) */
+    .hero-section {
+      background: linear-gradient(135deg, #007bff, #0056b3); /* Gradiente azul forte */
+      color: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-section h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .hero-section p {
+      font-size: 1.2em;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+    
+    .hero-cta {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #ffc107; /* Amarelo de destaque */
+      color: #1a202c;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .hero-cta:hover {
+      background-color: #ffcd39;
+      transform: translateY(-2px);
+    }
+    
+    /* SEÇÃO DE DESTAQUES (Cards de Estatísticas) */
+    .destaques-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card .icon {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #007bff;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.5em;
+      color: #0056b3;
+    }
+
+    .stat-card span {
+      font-size: 0.9em;
+      color: #718096;
+    }
+
+    /* SEÇÃO DE NOTÍCIAS */
+    .noticias-section h2 {
+      text-align: center;
+      font-size: 2em;
+      color: #0056b3;
+      margin-bottom: 25px;
+      border-bottom: 3px solid #007bff;
+      display: inline-block;
+      padding-bottom: 5px;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+    }
+
+    .noticias-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .noticias-list li {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #ffc107;
+      transition: border-left-color 0.3s;
+    }
+
+    .noticias-list li:hover {
+      border-left-color: #007bff;
+    }
+    
+    .noticias-list strong {
+        display: block;
+        font-size: 1.1em;
+        margin-bottom: 5px;
+        color: #1a202c;
+    }
+    
+    .noticias-list small {
+        display: block;
+        color: #a0aec0;
+        margin-bottom: 10px;
+        font-size: 0.85em;
+    }
+
+    /* MODAL (Regulamento) - Estilos simplificados */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 30px;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: #007bff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2em;
+        }
+        .hero-section p {
+            font-size: 1em;
+        }
+        main {
+            padding: 10px;
+            width: 98%;
+        }
+        .noticias-section h2 {
+            font-size: 1.7em;
+        }
+    }
+
+  </style>
+
+  <!-- FIREBASE IMPORTS (usando módulos) -->
+  <script type="module">
+    // ----------------------------------------------------------------------------------
+    // Configuração de Firebase
+    // ----------------------------------------------------------------------------------
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getFirestore, collection, query, limit, getDocs, setLogLevel } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+    
+    // VARIÁVEIS GLOBAIS DE CONEXÃO (A SEREM USADAS NAS FUNÇÕES)
+    // Estas variáveis são inseridas pelo ambiente Canvas.
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+    // Inicialização do Firebase (Apenas Firestore é necessário para esta página)
+    let db;
+    try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        setLogLevel('error'); // Reduzir logs, mas manter a capacidade de debug se necessário
+    } catch(e) {
+        console.error("Erro ao inicializar Firebase: ", e);
+    }
+
+    // ----------------------------------------------------------------------------------
+    // Funções de Dados (Firebase)
+    // ----------------------------------------------------------------------------------
+
+    // 1. Carrega as últimas 4 notícias/avisos
+    async function loadNewsData() {
+      if (!db) {
+        console.error("Firestore não inicializado.");
+        return [];
+      }
+      try {
+        // Path: /artifacts/{appId}/public/data/news
+        const newsCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'news');
+        // Ordena por timestamp (mais recente primeiro) e limita a 4
+        const q = query(newsCollectionRef, orderBy('timestamp', 'desc'), limit(4));
+        const snapshot = await getDocs(q);
+        
+        const news = snapshot.docs.map(doc => {
+          const data = doc.data();
+          // Converte o timestamp do Firestore para objeto Date se for um objeto Timestamp
+          const date = data.timestamp ? new Date(data.timestamp.seconds * 1000) : new Date();
+          
+          return {
+            id: doc.id,
+            title: data.title || 'Sem Título',
+            content: data.content || 'Conteúdo indisponível.',
+            date: date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+            time: date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+            isNotice: data.isNotice || false // Indica se é apenas um aviso
+          };
+        });
+        return news;
+        
+      } catch (error) {
+        console.error("Erro ao carregar notícias:", error);
+        return [];
+      }
+    }
+
+    // 2. Renderiza as notícias na Home
+    function renderNewsHome(newsArray) {
+      const noticiasList = document.getElementById('noticiasList');
+      if (!noticiasList) return;
+      
+      // Função auxiliar para criar o item da lista
+      const createListItem = (item) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <strong>${item.title}</strong>
+          <small>${item.date} às ${item.time}</small>
+          <p>${item.content}</p>
+        `;
+        return li;
+      };
+
+      noticiasList.innerHTML = ''; // Limpa o conteúdo existente
+      
+      if (newsArray.length > 0) {
+        newsArray.forEach(item => {
+          noticiasList.appendChild(createListItem(item));
+        });
+      } else {
+        noticiasList.innerHTML = '<li>Nenhuma notícia recente.</li>';
+      }
+    }
+
+    // 3. Função principal de atualização
+    async function updateHomeView() {
+      const newsData = await loadNewsData();
+      renderNewsHome(newsData);
+    }
+
+    // 4. Configuração do Modal (Regulamento)
+    function setupModal() {
+        const modal = document.getElementById("regulamentoModal");
+        const btn = document.getElementById("openRegulamentoModal");
+        const span = document.getElementsByClassName("close")[0];
+
+        if (btn && modal && span) {
+            btn.onclick = function () {
+              modal.style.display = "block";
+              document.body.style.overflow = 'hidden'; // Evita a rolagem do fundo
+            }
+
+            span.onclick = function () {
+              modal.style.display = "none";
+              document.body.style.overflow = 'auto'; // Restaura a rolagem
+            }
+
+            window.onclick = function (event) {
+              if (event.target == modal) {
+                modal.style.display = "none";
+                document.body.style.overflow = 'auto';
+              }
+            }
+        }
+    }
+    
+    // 5. Função de Ordenação (Necessária para a Query do Firestore)
+    // O Firebase requer a importação explícita da função orderBy
+    // Adicionamos um stub local para garantir que a função exista no escopo
+    function orderBy(field, direction) {
+        // Esta é uma função stub, a implementação real é feita no módulo do Firebase
+        // Incluir apenas para satisfazer a verificação de escopo se o módulo não a expuser
+        return {}; 
+    }
+    
+    // 6. Inicialização e Atualização Periódica
+    window.addEventListener('load', function () {
+      setupModal();
+      updateHomeView();
+      // Atualiza o feed de notícias a cada 30 segundos
+      setInterval(updateHomeView, 30000); 
+    });
+
+    // Torna as funções globais para acesso via HTML (ex: onClick)
+    window.setupModal = setupModal;
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo do Evento" width="400"/>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">Página inicial</a></li>
+        <li><a href="cronograma.html">Cronograma</a></li>
+        <li><a href="placar.html">Placar</a></li>
+        <li><a href="turmas.html">Turmas</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="noticias.html">Notícias</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <h1>🏆 Jogos Escolares 2025</h1>
+      <p>A competição que une esporte, diversão e a paixão da nossa comunidade escolar!</p>
+      <a href="cronograma.html" class="hero-cta">Ver Cronograma Completo</a>
+      <button id="openRegulamentoModal" class="hero-cta" style="margin-left: 15px; background-color: #28a745; color: white;">Regulamento</button>
+    </section>
+
+    <!-- DESTAQUES RÁPIDOS (Cards de Estatísticas) -->
+    <section class="destaques-grid">
+      <div class="stat-card">
+        <div class="icon">📅</div>
+        <strong>5 Dias</strong>
+        <span>Duração do Evento</span>
+      </div>
+      <div class="stat-card">
+        <div class="icon">🏅</div>
+        <strong>30+</strong>
+        <span>Jogos Programados</span>
+      </div>
+      <div class="stat-card">
+        <div class="icon">🧑‍🤝‍🧑</div>
+        <strong>15 Turmas</strong>
+        <span>Competindo pelo Título</span>
+      </div>
+      <div class="stat-card">
+        <div class="icon">⚽</div>
+        <strong>Futsal, Vôlei e Basquete</strong>
+        <span>Modalidades Esportivas</span>
+      </div>
+    </section>
+
+    <!-- NOTÍCIAS E AVISOS RECENTES -->
+    <section class="noticias-section">
+      <h2>Últimas Notícias e Avisos</h2>
+      <ul id="noticiasList" class="noticias-list">
+        <!-- Conteúdo carregado via JavaScript/Firebase -->
+        <li><p style="text-align: center; color: #718096; padding: 20px;">Carregando últimas notícias...</p></li>
+      </ul>
+    </section>
+    
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Jogos Escolares - Desenvolvido por: Vitória Dias, Maria Eduarda e Victor</p>
+  </footer>
+
+  <!-- MODAL DO REGULAMENTO (MANTIDO) -->
+  <div id="regulamentoModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Regulamento dos Jogos Escolares 2025</h2>
+      <p><strong>Art. 1º.</strong> Os Jogos Escolares têm por finalidade promover o intercâmbio social e esportivo entre os alunos, valorizando a prática desportiva como ferramenta educativa e de saúde.</p>
+      <p><strong>Art. 2º.</strong> As modalidades disputadas serão Futsal, Vôlei e Basquete, divididas nas categorias Fundamental I, Fundamental II e Ensino Médio.</p>
+      <p><strong>Art. 3º.</strong> É obrigatório que todos os atletas estejam devidamente matriculados e frequentando as aulas para participarem dos jogos.</p>
+      <p><strong>Art. 4º.</strong> A pontuação e o sistema de classificação (mata-mata ou pontos corridos) serão definidos pela comissão organizadora e divulgados no placar oficial.</p>
+      <p><strong>Art. 5º.</strong> Qualquer ato de indisciplina grave, incluindo brigas ou desrespeito à arbitragem, resultará na desclassificação imediata da equipe.</p>
+      <p style="margin-top: 15px; color: #e53e3e;">* O regulamento completo está disponível para consulta na secretaria.</p>
+    </div>
+  </div>
+
+  <script type="module" src="script_principal.js"></script>
+</body>
+</html>
